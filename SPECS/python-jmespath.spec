@@ -1,16 +1,14 @@
 %global pypi_name jmespath
 
 Name:           python-%{pypi_name}
-Version:        0.9.4
-Release:        11%{?dist}
+Version:        1.0.1
+Release:        1%{?dist}
 Summary:        JSON Matching Expressions
 
 License:        MIT
 URL:            https://github.com/jmespath/jmespath.py
 Source0:        https://pypi.python.org/packages/source/j/%{pypi_name}/%{pypi_name}-%{version}.tar.gz
 BuildArch:      noarch
-
-Patch:          nonose.patch
 
 %description
 JMESPath allows you to declaratively specify how to extract elements from
@@ -32,8 +30,7 @@ JMESPath allows you to declaratively specify how to extract elements from
 a JSON document.
 
 %prep
-%setup -q -n %{pypi_name}-%{version}
-%patch -p1
+%autosetup -p1 -n -q -n %{pypi_name}-%{version}
 rm -rf %{pypi_name}.egg-info
 
 %build
@@ -53,6 +50,10 @@ rm -rf %{pypi_name}.egg-info
 %{python3_sitelib}/%{pypi_name}-%{version}-py%{python3_version}.egg-info
 
 %changelog
+* Tue Nov 04 2025 Kseniia Nivnia <knivnia@redhat.com> - 1.0.1-1
+- Update to 1.0.1
+  Resolves: RHEL-126064
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 0.9.4-11
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
